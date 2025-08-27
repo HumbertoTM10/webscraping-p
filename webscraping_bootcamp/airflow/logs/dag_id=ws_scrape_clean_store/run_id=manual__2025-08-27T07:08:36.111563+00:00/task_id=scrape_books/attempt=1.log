@@ -1,0 +1,37 @@
+[2025-08-27T07:08:37.030+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-27T07:08:37.061+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ws_scrape_clean_store.scrape_books manual__2025-08-27T07:08:36.111563+00:00 [queued]>
+[2025-08-27T07:08:37.068+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ws_scrape_clean_store.scrape_books manual__2025-08-27T07:08:36.111563+00:00 [queued]>
+[2025-08-27T07:08:37.069+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-08-27T07:08:37.079+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): scrape_books> on 2025-08-27 07:08:36.111563+00:00
+[2025-08-27T07:08:37.091+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'ws_scrape_clean_store', 'scrape_books', 'manual__2025-08-27T07:08:36.111563+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/dag_scrape_clean_store.py', '--cfg-path', '/tmp/tmpioi46eke']
+[2025-08-27T07:08:37.098+0000] {standard_task_runner.py:91} INFO - Job 3: Subtask scrape_books
+[2025-08-27T07:08:37.103+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=198) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-08-27T07:08:37.104+0000] {standard_task_runner.py:63} INFO - Started process 199 to run task
+[2025-08-27T07:08:37.167+0000] {task_command.py:426} INFO - Running <TaskInstance: ws_scrape_clean_store.scrape_books manual__2025-08-27T07:08:36.111563+00:00 [running]> on host 1a1e52bee189
+[2025-08-27T07:08:37.263+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='ws_scrape_clean_store' AIRFLOW_CTX_TASK_ID='scrape_books' AIRFLOW_CTX_EXECUTION_DATE='2025-08-27T07:08:36.111563+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-08-27T07:08:36.111563+00:00'
+[2025-08-27T07:08:37.264+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-27T07:08:37.301+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-08-27T07:08:37.302+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/***/project/webscraping_bootcamp/src/01_requests_bs4.py']
+[2025-08-27T07:08:37.315+0000] {subprocess.py:86} INFO - Output:
+[2025-08-27T07:08:37.380+0000] {subprocess.py:93} INFO - python: can't open file '/opt/***/project/webscraping_bootcamp/src/01_requests_bs4.py': [Errno 2] No such file or directory
+[2025-08-27T07:08:37.385+0000] {subprocess.py:97} INFO - Command exited with return code 2
+[2025-08-27T07:08:37.385+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-08-27T07:08:37.394+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 2.
+[2025-08-27T07:08:37.397+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=ws_scrape_clean_store, task_id=scrape_books, run_id=manual__2025-08-27T07:08:36.111563+00:00, execution_date=20250827T070836, start_date=20250827T070837, end_date=20250827T070837
+[2025-08-27T07:08:37.410+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 3 for task scrape_books (Bash command failed. The command returned a non-zero exit code 2.; 199)
+[2025-08-27T07:08:37.441+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-08-27T07:08:37.462+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-08-27T07:08:37.465+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
